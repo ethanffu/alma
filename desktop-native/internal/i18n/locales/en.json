@@ -200,6 +200,7 @@
         "noModelsEnabled": "Please enable at least one model before testing the connection"
     },
     "chat": {
+        "widgetBlocked": "Widget blocked: it tried to open another page.",
         "noModel": "No model is available",
         "openSettings": "Open Settings",
         "goalStrip": {
