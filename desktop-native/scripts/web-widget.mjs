@@ -84,10 +84,11 @@ try {
         await page.evaluate(() => new Promise(resolve => {
             requestAnimationFrame(() => requestAnimationFrame(resolve));
         }));
-        await page.mouse.click(80 * zoom, 165 * zoom);
+        await page.mouse.click(80 * zoom, 130 * zoom);
         await opened;
         const frame = page.locator('iframe');
         await frame.waitFor({ state: 'visible', timeout: 8000 });
+        await frame.scrollIntoViewIfNeeded();
         assert.equal(await frame.getAttribute('sandbox'), 'allow-scripts');
         const widget = frame.contentFrame();
         assert.equal(await widget.locator('output').textContent(), '10');
@@ -177,7 +178,7 @@ try {
     await list2;
     const opened2 = page.waitForResponse(r => new URL(r.url()).pathname === '/api/threads/saved');
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await page.mouse.click(80, 165);
+    await page.mouse.click(80, 130);
     await opened2;
     const navBefore = navHits;
     await page.waitForTimeout(1200);
