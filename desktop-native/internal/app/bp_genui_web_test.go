@@ -119,13 +119,13 @@ func TestBpgOverlayUpContentPanels(t *testing.T) {
 		t.Error("find bar not treated as an overlay")
 	}
 	a.find.open = false
-	a.pol().merExp.open = true
+	a.apS().full = true
+	a.apS().open = true
+	a.apS().arts = []*apArtifact{{id: "mermaid-inline-test", typ: "mermaid"}}
 	if !a.bpgOverlayUp() {
-		t.Error("mermaid sheet not treated as an overlay")
+		t.Error("full-screen artifact not treated as an overlay")
 	}
-	a.pol().merExp.open = false
-	a.pol().merExp.pres.leaving = true
-	if !a.bpgOverlayUp() {
-		t.Error("closing mermaid sheet not treated as an overlay")
-	}
+	a.apS().full = false
+	a.apS().open = false
+	a.apS().arts = nil
 }

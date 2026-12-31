@@ -67,10 +67,6 @@ func (a *App) bpgOverlayUp() bool {
 	if a.pal.open || a.find.open || azIgFS != nil {
 		return true
 	}
-	ex := &a.pol().merExp
-	if ex.open || ex.pres.leaving {
-		return true
-	}
 	if a.bpFocusActive() && a.bpS().fcExpanded && !a.bpS().fcHidden {
 		return true
 	}
